@@ -1,24 +1,30 @@
-
-import { createSlice } from "@reduxjs/toolkit"; 
+import { createSlice } from "@reduxjs/toolkit";
 
 const filterSlice = createSlice({
-    name : "filters",
-    initialState : {
-        search : "",
-        format:"",
-        isPaid : "",
-        category : "",
+  name: "filters",
+  initialState: {
+    search: "",
+    format: "",
+    isPaid: "",
+    category: "",
+  },
+  reducers: {
+    setFormat(state, action) {
+      state.format = action.payload;
     },
-    reducers : {
-        setFormat(state , action){
-state.format = action.payload
-        }
-    }
-})
+    setEntry(state, action) {
+    //   state.isPaid =
+    //     action.payload === "free"
+    //       ? false
+    //       : action.payload === "paid"
+    //         ? true
+    //         : "";
 
-export const {setFormat} = filterSlice.actions
+    state.isPaid = action.payload;
+    },
+  },
+});
 
-export default filterSlice.reducer
+export const { setFormat, setEntry } = filterSlice.actions;
 
-
-
+export default filterSlice.reducer;
