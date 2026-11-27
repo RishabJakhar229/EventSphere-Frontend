@@ -1,6 +1,6 @@
 
 import { formatEventDate, formatPrice } from "@/lib/utils";
-import { toggleFavourites } from "@/Store/slices/favoriteSlice";
+import { toggleFavourite } from "@/Store/slices/favoriteSlice";
 import { Bookmark, Calendar } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router";
@@ -8,7 +8,7 @@ import { toast } from "sonner";
 
 export function handleFavorite(e, event, dispatch , isFavorite) {
   e.preventDefault();
-  dispatch(toggleFavourites(event));
+  dispatch(toggleFavourite(event));
   if (isFavorite) {
     toast.info(`Removed "${event?.title}" from saved events`);
   } else {
