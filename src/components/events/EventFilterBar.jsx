@@ -50,6 +50,11 @@ export default function EventFilterBar() {
         updateParams({ search: "" })
     }
 
+    function handleSorting(e) {
+        const [sort, order] = e.target.value.split("_")
+        updateParams({sort , order})
+    }
+
     async function fetchCategories() {
         setIsCategoriesLoading(true)
         try {
@@ -122,7 +127,7 @@ export default function EventFilterBar() {
                     <MapPin className="text-stone-400 absolute w-4 h-4 left-3 top-1/2 -translate-y-1/2 pointer-events-none text-xs" />
 
                     <select
-                    value={filters.city}
+                        value={filters.city}
                         name="city"
                         onChange={(e) => handleChangeCity(e.target.value)}
                         className="w-full pl-8 pr-7 py-2 text-xs font-medium rounded-xl bg-[#FAF9F5] border border-[#DDD9CE] focus:border-[#E65100] outline-none text-stone-800 appearance-none cursor-pointer"
@@ -132,9 +137,9 @@ export default function EventFilterBar() {
                                 <option value={city} key={i}>{city === "All" ? "All locations" : city}</option>
                             ))}
 
-                            {
-                               !CITIES.includes(filters.city)  &&   <option value={filters.city}>{filters.city}</option>
-                            }
+                        {
+                            !CITIES.includes(filters.city) && <option value={filters.city}>{filters.city}</option>
+                        }
                     </select>
                     <ChevronDown className="text-stone-400 w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-xs" />
                 </div>
@@ -153,10 +158,10 @@ export default function EventFilterBar() {
                 <div className="relative min-w-35">
                     <select
                         name="sort"
-                        className="w-full px-3 py-2 text-xs font-medium rounded-xl bg-[#FAF9F5] border border-[#DDD9CE] focus:border-[#E65100] outline-none text-stone-800 appearance-none cursor-pointer"
-                    >
-                        <option value="startDate_asc">Earliest First</option>
-                        <option value="startDate_desc">Latest First</option>
+                        onChange={handleSorting}
+                        className="w-full px-3 py-2 text-xs font-medium rounded-xl bg-[#FAF9F5] border border-[#DDD9CE] focus:border-[#E65100] outline-none text-stone-800 appearance-none cursor-pointer" >
+                        <option value="startDate_asc">Soonest First</option>
+                        <option value="startDate_desc">Furthest out</option>
                         <option value="price_asc">Price: Low to High</option>
                         <option value="price_desc">Price: High to Low</option>
                         <option value="title_asc">Title: A – Z</option>
@@ -167,8 +172,7 @@ export default function EventFilterBar() {
 
                 <button
                     type="button"
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 rounded-xl transition-colors shrink-0 cursor-pointer"
-                >
+                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 rounded-xl transition-colors shrink-0 cursor-pointer">
                     <span>🔄</span>
                     <span>Reset</span>
                 </button>

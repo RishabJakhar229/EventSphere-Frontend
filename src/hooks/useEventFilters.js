@@ -12,9 +12,10 @@ export function useEventFilters() {
         isPaidParams === "true" ? true : isPaidParams === "false" ? false : "",
       category: searchParams.get("category") || "",
       search: searchParams.get("search") || "",
-      city : searchParams.get("city") || "All"
+      city: searchParams.get("city") || "All",
+      sort: searchParams.get("sort") || "startDate",
+      order: searchParams.get("order") || "asc",
     };
-    
   }, [searchParams]);
 
   function updateParams(updates) {
@@ -49,6 +50,14 @@ export function useEventFilters() {
 
     if (filters.city !== "All") {
       params.set("city", String(filters.city));
+    }
+
+    if (filters.sort) {
+      params.set("sort", String(filters.sort));
+    }
+
+    if (filters.order) {
+      params.set("order", String(filters.order));
     }
 
     return params.toString();
