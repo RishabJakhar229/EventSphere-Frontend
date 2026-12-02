@@ -1,7 +1,7 @@
 import { useDebounce } from "@/hooks/useDebounce";
 import { useEventFilters } from "@/hooks/useEventFilters";
 import api from "@/lib/axios";
-import { Calendar, ChevronDown, MapPin, Search, X } from "lucide-react";
+import { Calendar, ChevronDown, MapPin, RotateCcw, Search, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 const CITIES = [
@@ -20,7 +20,7 @@ const CITIES = [
 ];
 
 export default function EventFilterBar() {
-    const { updateParams, filters } = useEventFilters()
+    const { updateParams, filters, hasActiveFilters, resetFilters } = useEventFilters()
     const [categories, setCategories] = useState([]);
     const [isCategoriesLoading, setIsCategoriesLoading] = useState(true)
     const [searchVal, setSearchVal] = useState(filters.search)
@@ -52,7 +52,7 @@ export default function EventFilterBar() {
 
     function handleSorting(e) {
         const [sort, order] = e.target.value.split("_")
-        updateParams({sort , order})
+        updateParams({ sort, order })
     }
 
     async function fetchCategories() {
@@ -169,13 +169,18 @@ export default function EventFilterBar() {
                     <ChevronDown className="text-stone-400 w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-xs" />
 
                 </div>
+                {hasActiveFilters && (
+                    <button
+                        type="button"
+                        onClick={(e) => {
+                            resetFilters();
 
-                <button
-                    type="button"
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 rounded-xl transition-colors shrink-0 cursor-pointer">
-                    <span>🔄</span>
-                    <span>Reset</span>
-                </button>
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 rounded-xl transition-colors shrink-0 cursor-pointer">
+                        <RotateCcw className="w-3.5 h-3.5" />
+                        <span>Reset</span>
+                    </button>
+                )}
             </div>
 
 
