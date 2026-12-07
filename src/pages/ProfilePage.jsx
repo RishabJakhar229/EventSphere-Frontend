@@ -1,18 +1,65 @@
-
-import { Sparkles } from 'lucide-react';
-import { Link } from 'react-router';
+import api from "@/lib/axios";
+import { Building, Calendar, MapPin, Sparkles } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link } from "react-router";
+import { Badge } from "@/components/ui/badge";
 
 export default function ProfilePage() {
+  const [profileData, setProfileData] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  async function loadProfile() {
+    setIsLoading(true);
+    try {
+      const { data } = await api.get("/api/dummy/auth/me");
+      setProfileData(data);
+    } catch (error) {}
+    setIsLoading(false);
+  }
+
+  useEffect(() => {
+    loadProfile();
+  }, []);
+
+  if (isLoading || !profileData) {
+    return (
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-8 animate-pulse">
+        <div className="h-64 bg-stone-200/70 rounded-3xl" />
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div className="h-32 bg-stone-200/70 rounded-2xl" />
+          <div className="h-32 bg-stone-200/70 rounded-2xl" />
+          <div className="h-32 bg-stone-200/70 rounded-2xl" />
+          <div className="h-32 bg-stone-200/70 rounded-2xl" />
+        </div>
+      </div>
+    );
+  }
+
+  const {
+    name,
+    email,
+    avatar,
+    city,
+    bio,
+    createdAt,
+    organization,
+    organizerRating,
+    _id,
+    phone,
+    role,
+    totalOrganizerReview,
+  } = profileData;
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10 pb-28">
       {/* Profile Hero Header Card */}
       <section className="relative bg-white rounded-3xl border border-[#EBE8DF] overflow-hidden shadow-subtle">
         {/* Decorative Editorial Banner */}
         <div className="h-44 sm:h-52 bg-linear-to-r from-stone-900 via-[#262522] to-[#E65100]/90 relative overflow-hidden">
-         <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#FAF9F5_1px,transparent_1px)] bg-size-[16px_16px]" />
+          <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#FAF9F5_1px,transparent_1px)] bg-size-[16px_16px]" />
           <div className="absolute top-4 right-4 flex items-center gap-2">
             <span className="px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-white text-[11px] font-medium border border-white/15 flex items-center gap-1.5">
-            <Sparkles className='w-3.5 h-3.5'/>  Verified EventSphere Dossier
+              <Sparkles className="w-3.5 h-3.5" /> Verified Profile
             </span>
           </div>
         </div>
@@ -24,8 +71,8 @@ export default function ProfilePage() {
             <div className="flex flex-col sm:flex-row items-start sm:items-end gap-5">
               <div className="relative">
                 <img
-                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80"
-                  alt="Rohit Verma"
+                  src={avatar}
+                  alt={name}
                   className="w-28 h-28 sm:w-36 sm:h-36 rounded-3xl object-cover border-4 border-white shadow-float bg-[#FAF9F5]"
                 />
                 <span className="absolute bottom-2 right-2 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white ring-2 ring-emerald-400/20" />
@@ -34,22 +81,34 @@ export default function ProfilePage() {
               <div className="space-y-1.5 pb-1">
                 <div className="flex items-center gap-3 flex-wrap">
                   <h1 className="text-2xl sm:text-3xl font-extrabold text-[#111] tracking-tight">
-                    Rohit Verma
+                    {name}
                   </h1>
-                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap bg-[#EBF3ED] text-[#245436] border border-[#CFE2D4] text-xs px-2.5 py-1 rounded-full font-semibold">
-                    Community Organizer
-                  </span>
+                  <Badge
+                    className={"select-none"}
+                    variant={role === "admin" ? "amber" : "forest"}
+                  >
+                    {role === "admin" ? (
+                      <>
+                        <ShieldCheck className="w-3.5 h-3.5 mr-2" /> Admin
+                        Moderator
+                      </>
+                    ) : (
+                      "Community Organizer"
+                    )}
+                  </Badge>
                 </div>
 
                 <div className="flex items-center gap-4 text-xs text-stone-500 flex-wrap">
                   <span className="flex items-center gap-1 text-stone-700 font-medium">
-                    <span>🏢</span> React India Guild
+                    <Building className="w-3.5 h-3.5" />
+                    {organization}
                   </span>
                   <span className="flex items-center gap-1">
-                    <span>📍</span> Bengaluru, India
+                    <MapPin className="w-3.5 h-3.5" />
+                    {city}
                   </span>
                   <span className="flex items-center gap-1">
-                    <span>📅</span> Member since Oct 2025
+                    <Calendar className="w-3.5 h-3.5" /> Member since Oct 2025
                   </span>
                 </div>
               </div>
@@ -78,7 +137,9 @@ export default function ProfilePage() {
           {/* Bio Section */}
           <div className="mt-6 pt-6 border-t border-[#F2EFE8] max-w-3xl">
             <p className="text-sm text-stone-700 leading-relaxed font-normal">
-              Cultural patron, tech visionary, and community builder collaborating on forward-thinking gatherings and open-source frontend initiatives across South Asia.
+              Cultural patron, tech visionary, and community builder
+              collaborating on forward-thinking gatherings and open-source
+              frontend initiatives across South Asia.
             </p>
 
             <div className="mt-4 flex items-center gap-6 text-xs text-stone-500 flex-wrap">
@@ -108,7 +169,9 @@ export default function ProfilePage() {
           </div>
           <div>
             <p className="text-2xl font-extrabold text-[#111]">3</p>
-            <p className="text-xs text-stone-500 font-medium">Gatherings Hosted</p>
+            <p className="text-xs text-stone-500 font-medium">
+              Gatherings Hosted
+            </p>
           </div>
         </div>
 
@@ -118,7 +181,9 @@ export default function ProfilePage() {
           </div>
           <div>
             <p className="text-2xl font-extrabold text-[#111]">3</p>
-            <p className="text-xs text-stone-500 font-medium">Saved Bookmarks</p>
+            <p className="text-xs text-stone-500 font-medium">
+              Saved Bookmarks
+            </p>
           </div>
         </div>
 
@@ -138,7 +203,9 @@ export default function ProfilePage() {
           </div>
           <div>
             <p className="text-2xl font-extrabold text-[#111]">100%</p>
-            <p className="text-xs text-stone-500 font-medium">Verified Profile</p>
+            <p className="text-xs text-stone-500 font-medium">
+              Verified Profile
+            </p>
           </div>
         </div>
       </section>
@@ -250,7 +317,9 @@ export default function ProfilePage() {
                     <span>📅</span>
                     <span>Sat, Nov 15, 2026</span>
                     <span className="text-stone-300 font-normal">•</span>
-                    <span className="text-stone-500 font-normal truncate">Bengaluru</span>
+                    <span className="text-stone-500 font-normal truncate">
+                      Bengaluru
+                    </span>
                   </div>
                   <h3 className="font-bold text-base text-[#111] leading-snug line-clamp-2 group-hover:text-[#E65100] transition-colors">
                     Next-Gen React & Server Components Summit
@@ -259,7 +328,9 @@ export default function ProfilePage() {
               </div>
 
               <div className="px-4 pb-4 pt-3 border-t border-[#F2EFE8] flex items-center justify-between text-xs mt-1">
-                <span className="capitalize text-stone-500 font-medium">In-Person</span>
+                <span className="capitalize text-stone-500 font-medium">
+                  In-Person
+                </span>
                 <span className="text-sm font-bold text-stone-900">₹1,499</span>
               </div>
             </Link>
@@ -294,7 +365,9 @@ export default function ProfilePage() {
                     <span>📅</span>
                     <span>Fri, Nov 22, 2026</span>
                     <span className="text-stone-300 font-normal">•</span>
-                    <span className="text-stone-500 font-normal truncate">Mumbai</span>
+                    <span className="text-stone-500 font-normal truncate">
+                      Mumbai
+                    </span>
                   </div>
                   <h3 className="font-bold text-base text-[#111] leading-snug line-clamp-2 group-hover:text-[#E65100] transition-colors">
                     Acoustic Sunset Indie Showcase
@@ -303,7 +376,9 @@ export default function ProfilePage() {
               </div>
 
               <div className="px-4 pb-4 pt-3 border-t border-[#F2EFE8] flex items-center justify-between text-xs mt-1">
-                <span className="capitalize text-stone-500 font-medium">In-Person</span>
+                <span className="capitalize text-stone-500 font-medium">
+                  In-Person
+                </span>
                 <span className="text-sm font-bold text-stone-900">₹799</span>
               </div>
             </Link>
@@ -338,7 +413,9 @@ export default function ProfilePage() {
                     <span>📅</span>
                     <span>Sat, Dec 05, 2026</span>
                     <span className="text-stone-300 font-normal">•</span>
-                    <span className="text-stone-500 font-normal truncate">Delhi NCR</span>
+                    <span className="text-stone-500 font-normal truncate">
+                      Delhi NCR
+                    </span>
                   </div>
                   <h3 className="font-bold text-base text-[#111] leading-snug line-clamp-2 group-hover:text-[#E65100] transition-colors">
                     Founders & Angel Pitch Conclave
@@ -347,7 +424,9 @@ export default function ProfilePage() {
               </div>
 
               <div className="px-4 pb-4 pt-3 border-t border-[#F2EFE8] flex items-center justify-between text-xs mt-1">
-                <span className="capitalize text-stone-500 font-medium">Hybrid</span>
+                <span className="capitalize text-stone-500 font-medium">
+                  Hybrid
+                </span>
                 <span className="text-sm font-bold text-stone-900">Free</span>
               </div>
             </Link>
