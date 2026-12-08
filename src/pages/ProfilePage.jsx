@@ -24,6 +24,7 @@ import { useSelector } from "react-redux";
 import EventCard from "@/components/events/EventCard";
 import { Button } from "@/components/ui/button";
 import TicketPassCard from "@/components/events/TicketPassCard";
+import EditProfileForm from "@/components/Profile/EditProfileForm";
 
 export default function ProfilePage() {
   const [profileData, setProfileData] = useState(null);
@@ -118,7 +119,7 @@ export default function ProfilePage() {
     },
     {
       id: "edit",
-      title: "Saved Collection",
+      title: "Edit Profile",
       total: null,
       Icon: Edit3,
     },
@@ -462,7 +463,7 @@ export default function ProfilePage() {
           </div>
         )}
 
-        {tab === "edit" && <h1>Edit</h1>}
+        {tab === "edit" && <EditProfileForm/>}
       </section>
     </div>
   );
